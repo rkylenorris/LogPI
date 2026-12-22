@@ -1,0 +1,12 @@
+Dec 21 09:04:01 prod-web-01 systemd[1]: Started Log rotation check.
+Dec 21 09:05:18 prod-db-01 postgres[2184]: WARNING: connection pool utilization at 92% (92/100 active)
+Dec 21 09:05:25 prod-db-01 postgres[2184]: FATAL: remaining connection slots are reserved for non-replication superuser connections
+Dec 21 09:05:31 prod-web-01 nginx[1420]: 2026/12/21 09:05:31 [error] 1420#1420: *8912 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 198.51.100.42, server: shop.example.org, request: "POST /api/v1/checkout HTTP/1.1"
+Dec 21 09:05:45 prod-db-01 postgres[2184]: LOG: could not receive data from client: Connection reset by peer
+Dec 21 09:07:00 prod-web-01 CRON[4412]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:12:03 prod-web-01 sshd[3109]: Invalid user admin from 203.0.113.87 port 54322
+Dec 21 09:12:07 prod-web-01 sshd[3109]: Failed password for invalid user admin from 203.0.113.87 port 54322 ssh2
+Dec 21 09:12:19 prod-cache-01 redis-server[1042]: # Can't save in background: fork: Cannot allocate memory
+Dec 21 09:12:28 prod-cache-01 redis-server[1042]: WARNING: Overcommit memory is low; dropping stale auth rate-limit buckets
+Dec 21 09:12:34 prod-cache-01 kernel: [88412.419201] Out of memory: Killed process 1042 (redis-server) total-vm:4198204kB, anon-rss:3120412kB
+Dec 21 09:12:40 prod-cache-01 systemd[1]: redis-server.service: Main process exited, code=killed, status=9/KILL

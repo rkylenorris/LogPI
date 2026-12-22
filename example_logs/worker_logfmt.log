@@ -1,0 +1,6 @@
+ts=2026-12-21T14:04:00Z level=info service=order-worker msg="heartbeat ok" queue_depth=0
+ts=2026-12-21T14:05:13Z level=info service=order-worker trace_id=tr-8f3a9c21-4e7b-41d0-9b2a-11c4f0a8e210 job_id=job-5021 msg="inventory reservation started" cart_id=cart-7741
+ts=2026-12-21T14:05:27Z level=warn service=order-worker trace_id=tr-8f3a9c21-4e7b-41d0-9b2a-11c4f0a8e210 job_id=job-5021 msg="db commit delayed" retry_count=1 err="connection pool timeout"
+ts=2026-12-21T14:05:44Z level=error service=order-worker trace_id=tr-8f3a9c21-4e7b-41d0-9b2a-11c4f0a8e210 job_id=job-5021 status=aborted retry_count=3 msg="order reservation failed" err="max retries exceeded after db_pool_exhausted"
+ts=2026-12-21T14:12:08Z level=info service=security-audit trace_id=tr-2c7d4e10-9a3f-48b2-a119-77e8d0b3f904 client_ip=203.0.113.87 msg="enqueuing ip block rule" ttl_sec=3600
+ts=2026-12-21T14:12:38Z level=error service=security-audit trace_id=tr-2c7d4e10-9a3f-48b2-a119-77e8d0b3f904 client_ip=203.0.113.87 status=failed msg="failed to persist block rule" err="redis ECONNREFUSED 10.0.0.14:6379"
