@@ -1,0 +1,142 @@
+Dec 21 08:30:01 prod-web-01 systemd[1]: Started Log rotation check.
+Dec 21 08:30:12 prod-db-01 postgres[2184]: LOG: checkpoint starting: time
+Dec 21 08:30:19 prod-db-01 postgres[2184]: LOG: checkpoint complete: wrote 412 buffers (2.5%); 0 WAL file(s) added, 1 removed, 0 recycled; write=7.112 s, sync=0.041 s
+Dec 21 08:31:00 prod-web-01 CRON[4102]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 08:31:05 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:31:05.112 * Background saving started by pid 1882
+Dec 21 08:31:07 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:31:07.404 * DB saved on disk
+Dec 21 08:31:07 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:31:07.405 * RDB: 12 MB of memory used by copy-on-write
+Dec 21 08:31:07 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:31:07.451 * Background saving terminated with success
+Dec 21 08:32:14 prod-web-01 nginx[1420]: 2026/12/21 08:32:14 [notice] 1420#1420: signal 10 (SIGUSR1) received from 4110, reopening logs
+Dec 21 08:32:14 prod-web-01 nginx[1420]: 2026/12/21 08:32:14 [notice] 1420#1420: reopening logs
+Dec 21 08:33:01 prod-web-01 CRON[4118]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 08:33:18 prod-web-01 sshd[2901]: Accepted publickey for deploy from 192.0.2.50 port 51204 ssh2: ED25519 SHA256:k9fLmP2qR7vX1zY4wN8tB6cD0eA3hG5jI
+Dec 21 08:33:18 prod-web-01 systemd-logind[812]: New session 118 of user deploy.
+Dec 21 08:33:22 prod-web-01 sudo[2915]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+Dec 21 08:33:24 prod-web-01 sshd[2901]: Received disconnect from 192.0.2.50 port 51204:11: disconnected by user
+Dec 21 08:33:24 prod-web-01 systemd-logind[812]: Session 118 logged out. Waiting for processes to exit.
+Dec 21 08:34:00 prod-db-01 postgres[2184]: LOG: autovacuum: processing database "shop_prod"
+Dec 21 08:34:15 prod-db-01 postgres[2184]: LOG: automatic vacuum of table "shop_prod.public.sessions": index scans: 1 pages: 0 removed, 412 remain
+Dec 21 08:35:00 prod-web-01 CRON[4140]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 08:35:41 prod-cache-01 systemd[1]: Starting Refresh Redis metrics exporter...
+Dec 21 08:35:42 prod-cache-01 systemd[1]: Finished Refresh Redis metrics exporter.
+Dec 21 08:36:12 prod-web-01 kernel: [86230.114029] eth0: link speed 10000Mbps full duplex confirmed
+Dec 21 08:37:00 prod-web-01 CRON[4165]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 08:38:20 prod-db-01 postgres[2184]: LOG: connection received: host=10.0.0.12 port=43812
+Dec 21 08:38:20 prod-db-01 postgres[2184]: LOG: connection authorized: user=app_ro database=shop_prod SSL enabled
+Dec 21 08:39:00 prod-web-01 CRON[4180]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 08:40:01 prod-web-01 systemd[1]: Starting Daily apt-like dnf makecache timer...
+Dec 21 08:40:06 prod-web-01 systemd[1]: Finished Daily apt-like dnf makecache timer.
+Dec 21 08:41:00 prod-web-01 CRON[4205]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 08:42:11 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:42:11.009 * 100 changes in 300 seconds. Saving...
+Dec 21 08:42:11 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:42:11.015 * Background saving started by pid 1940
+Dec 21 08:42:14 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:42:14.221 * DB saved on disk
+Dec 21 08:42:14 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:42:14.222 * RDB: 28 MB of memory used by copy-on-write
+Dec 21 08:42:14 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:42:14.289 * Background saving terminated with success
+Dec 21 08:43:00 prod-web-01 CRON[4220]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 08:44:17 prod-db-01 postgres[2184]: LOG: checkpoint starting: time
+Dec 21 08:44:28 prod-db-01 postgres[2184]: LOG: checkpoint complete: wrote 819 buffers (5.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=10.842 s, sync=0.055 s
+Dec 21 08:45:00 prod-web-01 CRON[4245]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 08:46:12 prod-web-01 systemd[1]: Starting Prometheus node exporter scrape...
+Dec 21 08:46:13 prod-web-01 systemd[1]: Finished Prometheus node exporter scrape.
+Dec 21 08:47:00 prod-web-01 CRON[4261]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 08:48:05 prod-db-01 postgres[2184]: LOG: duration: 142.813 ms  statement: SELECT id, sku, price FROM products WHERE category = 'winter' ORDER BY popularity DESC LIMIT 50
+Dec 21 08:49:00 prod-web-01 CRON[4288]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 08:50:19 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:50:19.602 * Memory usage: 1842 MB / 4096 MB (44.9%)
+Dec 21 08:51:00 prod-web-01 CRON[4301]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 08:52:11 prod-web-01 sshd[3002]: Accepted publickey for monitoring from 192.0.2.15 port 49812 ssh2: ED25519 SHA256:x7zW9qV2mN4bC1rT6yP8kL0jH3gF5dS2
+Dec 21 08:52:13 prod-web-01 sshd[3002]: Disconnected from user monitoring 192.0.2.15 port 49812
+Dec 21 08:53:00 prod-web-01 CRON[4320]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 08:54:22 prod-db-01 postgres[2184]: LOG: connection pool utilization at 58% (58/100 active)
+Dec 21 08:55:00 prod-web-01 CRON[4341]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 08:56:14 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 08:56:14.112 * Memory usage: 2290 MB / 4096 MB (55.9%)
+Dec 21 08:57:00 prod-web-01 CRON[4360]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 08:58:18 prod-db-01 postgres[2184]: LOG: checkpoint starting: time
+Dec 21 08:58:31 prod-db-01 postgres[2184]: LOG: checkpoint complete: wrote 1204 buffers (7.3%); 0 WAL file(s) added, 1 removed, 1 recycled; write=12.901 s, sync=0.068 s
+Dec 21 08:59:00 prod-web-01 CRON[4382]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:00:01 prod-web-01 systemd[1]: Starting Hourly sysstat accounting...
+Dec 21 09:00:02 prod-web-01 systemd[1]: Finished Hourly sysstat accounting.
+Dec 21 09:01:00 prod-web-01 CRON[4395]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:02:15 prod-db-01 postgres[2184]: LOG: connection pool utilization at 74% (74/100 active)
+Dec 21 09:03:00 prod-web-01 CRON[4401]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:03:44 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 09:03:44.812 * Memory usage: 2810 MB / 4096 MB (68.6%)
+Dec 21 09:04:01 prod-web-01 systemd[1]: Started Log rotation check.
+Dec 21 09:04:32 prod-db-01 postgres[2184]: LOG: connection pool utilization at 83% (83/100 active)
+Dec 21 09:05:18 prod-db-01 postgres[2184]: WARNING: connection pool utilization at 92% (92/100 active)
+Dec 21 09:05:25 prod-db-01 postgres[2184]: FATAL: remaining connection slots are reserved for non-replication superuser connections
+Dec 21 09:05:31 prod-web-01 nginx[1420]: 2026/12/21 09:05:31 [error] 1420#1420: *8912 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 198.51.100.42, server: shop.example.org, request: "POST /api/v1/checkout HTTP/1.1"
+Dec 21 09:05:45 prod-db-01 postgres[2184]: LOG: could not receive data from client: Connection reset by peer
+Dec 21 09:06:10 prod-db-01 postgres[2184]: LOG: connection pool utilization at 64% (64/100 active)
+Dec 21 09:07:00 prod-web-01 CRON[4412]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:08:12 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 09:08:12.301 * Memory usage: 3420 MB / 4096 MB (83.5%)
+Dec 21 09:09:00 prod-web-01 CRON[4428]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:10:01 prod-web-01 systemd[1]: Starting Certbot renewal check timer...
+Dec 21 09:10:03 prod-web-01 systemd[1]: Finished Certbot renewal check timer.
+Dec 21 09:11:00 prod-web-01 CRON[4440]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:11:42 prod-cache-01 redis-server[1042]: 1042:M 21 Dec 2026 09:11:42.519 * Memory usage: 3912 MB / 4096 MB (95.5%)
+Dec 21 09:12:03 prod-web-01 sshd[3109]: Invalid user admin from 203.0.113.87 port 54322
+Dec 21 09:12:07 prod-web-01 sshd[3109]: Failed password for invalid user admin from 203.0.113.87 port 54322 ssh2
+Dec 21 09:12:19 prod-cache-01 redis-server[1042]: # Can't save in background: fork: Cannot allocate memory
+Dec 21 09:12:28 prod-cache-01 redis-server[1042]: WARNING: Overcommit memory is low; dropping stale auth rate-limit buckets
+Dec 21 09:12:34 prod-cache-01 kernel: [88412.419201] Out of memory: Killed process 1042 (redis-server) total-vm:4198204kB, anon-rss:3120412kB
+Dec 21 09:12:40 prod-cache-01 systemd[1]: redis-server.service: Main process exited, code=killed, status=9/KILL
+Dec 21 09:12:45 prod-cache-01 systemd[1]: redis-server.service: Scheduled restart job, restart counter is at 1.
+Dec 21 09:12:45 prod-cache-01 systemd[1]: Stopped Redis In-Memory Data Store.
+Dec 21 09:12:45 prod-cache-01 systemd[1]: Started Redis In-Memory Data Store.
+Dec 21 09:12:46 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:12:46.102 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+Dec 21 09:12:46 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:12:46.108 * Running mode=standalone, port=6379.
+Dec 21 09:12:47 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:12:47.004 * Ready to accept connections
+Dec 21 09:13:00 prod-web-01 CRON[4455]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:14:15 prod-db-01 postgres[2184]: LOG: connection pool utilization at 41% (41/100 active)
+Dec 21 09:15:00 prod-web-01 CRON[4470]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:16:08 prod-web-01 nginx[1420]: 2026/12/21 09:16:08 [notice] 1420#1420: graceful reload complete
+Dec 21 09:17:00 prod-web-01 CRON[4482]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:18:24 prod-db-01 postgres[2184]: LOG: checkpoint starting: time
+Dec 21 09:18:32 prod-db-01 postgres[2184]: LOG: checkpoint complete: wrote 512 buffers (3.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=7.912 s, sync=0.039 s
+Dec 21 09:19:00 prod-web-01 CRON[4495]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:20:01 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:20:01.201 * Memory usage: 412 MB / 4096 MB (10.1%)
+Dec 21 09:21:00 prod-web-01 CRON[4510]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:22:14 prod-web-01 sshd[3188]: Accepted publickey for deploy from 192.0.2.50 port 51890 ssh2: ED25519 SHA256:k9fLmP2qR7vX1zY4wN8tB6cD0eA3hG5jI
+Dec 21 09:22:18 prod-web-01 sudo[3194]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/journalctl -u redis-server --since "15 min ago"
+Dec 21 09:22:45 prod-web-01 sshd[3188]: Received disconnect from 192.0.2.50 port 51890:11: disconnected by user
+Dec 21 09:23:00 prod-web-01 CRON[4528]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:24:11 prod-db-01 postgres[2184]: LOG: autovacuum: processing database "shop_prod"
+Dec 21 09:24:26 prod-db-01 postgres[2184]: LOG: automatic vacuum of table "shop_prod.public.orders": index scans: 0 pages: 0 removed, 1280 remain
+Dec 21 09:25:00 prod-web-01 CRON[4544]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:26:18 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:26:18.412 * Background saving started by pid 5120
+Dec 21 09:26:20 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:26:20.119 * DB saved on disk
+Dec 21 09:26:20 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:26:20.125 * Background saving terminated with success
+Dec 21 09:27:00 prod-web-01 CRON[4561]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:28:12 prod-db-01 postgres[2184]: LOG: connection pool utilization at 34% (34/100 active)
+Dec 21 09:29:00 prod-web-01 CRON[4579]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:30:01 prod-web-01 systemd[1]: Starting Cleanup of Temporary Directories...
+Dec 21 09:30:02 prod-web-01 systemd[1]: Finished Cleanup of Temporary Directories.
+Dec 21 09:31:00 prod-web-01 CRON[4592]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:32:14 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:32:14.881 * Memory usage: 518 MB / 4096 MB (12.6%)
+Dec 21 09:33:00 prod-web-01 CRON[4610]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:34:05 prod-db-01 postgres[2184]: LOG: checkpoint starting: time
+Dec 21 09:34:14 prod-db-01 postgres[2184]: LOG: checkpoint complete: wrote 388 buffers (2.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=8.501 s, sync=0.044 s
+Dec 21 09:35:00 prod-web-01 CRON[4625]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:36:19 prod-web-01 kernel: [89912.104812] TCP: eth0: packet capture buffer OK, zero drops
+Dec 21 09:37:00 prod-web-01 CRON[4641]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:38:22 prod-db-01 postgres[2184]: LOG: connection received: host=10.0.0.12 port=44109
+Dec 21 09:38:22 prod-db-01 postgres[2184]: LOG: connection authorized: user=app_rw database=shop_prod SSL enabled
+Dec 21 09:39:00 prod-web-01 CRON[4658]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:40:01 prod-cache-01 systemd[1]: Starting Refresh Redis metrics exporter...
+Dec 21 09:40:02 prod-cache-01 systemd[1]: Finished Refresh Redis metrics exporter.
+Dec 21 09:41:00 prod-web-01 CRON[4674]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:42:11 prod-db-01 postgres[2184]: LOG: connection pool utilization at 29% (29/100 active)
+Dec 21 09:43:00 prod-web-01 CRON[4690]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:44:17 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:44:17.204 * Memory usage: 540 MB / 4096 MB (13.2%)
+Dec 21 09:45:00 prod-web-01 CRON[4708]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:46:12 prod-web-01 systemd[1]: Starting Prometheus node exporter scrape...
+Dec 21 09:46:13 prod-web-01 systemd[1]: Finished Prometheus node exporter scrape.
+Dec 21 09:47:00 prod-web-01 CRON[4722]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:48:04 prod-db-01 postgres[2184]: LOG: checkpoint starting: time
+Dec 21 09:48:11 prod-db-01 postgres[2184]: LOG: checkpoint complete: wrote 294 buffers (1.8%); 0 WAL file(s) added, 1 removed, 0 recycled; write=6.812 s, sync=0.031 s
+Dec 21 09:49:00 prod-web-01 CRON[4739]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:50:19 prod-cache-01 redis-server[5011]: 5011:M 21 Dec 2026 09:50:19.911 * Memory usage: 552 MB / 4096 MB (13.5%)
+Dec 21 09:51:00 prod-web-01 CRON[4755]: (root) CMD (/usr/local/bin/disk_check.sh)
+Dec 21 09:52:14 prod-web-01 systemd[1]: Finished Log rotation check.
+Dec 21 09:53:00 prod-web-01 CRON[4771]: (root) CMD (/usr/local/bin/metrics_push.sh)
+Dec 21 09:54:20 prod-db-01 postgres[2184]: LOG: connection pool utilization at 26% (26/100 active)
+Dec 21 09:55:00 prod-web-01 CRON[4789]: (root) CMD (/usr/local/bin/disk_check.sh)
