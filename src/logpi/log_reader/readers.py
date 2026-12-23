@@ -1,11 +1,12 @@
-from abc import ABC, abstractmethod
-from dataclasses import dataclass
-from enum import StrEnum, auto
-from pathlib import Path
-from typing import Optional, Callable, Generator, Any, List
-from datetime import datetime, tzinfo
 import json
 import re
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from datetime import datetime, tzinfo
+from enum import StrEnum, auto
+from pathlib import Path
+from typing import Any, Callable, Generator, List, Optional
+
 from .reverse_file_reader import read_lines_reverse
 
 
@@ -17,42 +18,49 @@ class LogEntry:
     message: str
     metadata: dict
 
+    def filter(self, **kwargs) -> bool:
+        results: List[bool] = []
 
-LogFilter = Callable[[LogEntry, *Any], bool]
+        anchor = kwargs.get('anchor_time', None)
+        window = kwargs.get('time_window', None)
+        level = kwargs.get('level', None)
+        keyword = kwargs.get('keyword', None)
 
+        if anchor and window:
+            anchor = datetime.fromisoformat(anchor)
+            window = int(window)
+            results.append(self._by_time(anchor_time=anchor, time_window=window))
 
-class LogEntryFilter:
+        if level:
+            results.append(self._by_level(level=level))
+        
+        if keyword:
+            results.append(self._by_keyword(keyword=keyword))
 
-    @staticmethod
-    def by_level(entry: LogEntry, **kwargs) -> bool:
-        """Filter log entries by level."""
-        level = kwargs.get('level')
-        if not level:
-            raise ValueError(f'Must pass keyword argument "level=" to filter.')
-        if isinstance(level, str):
-            return entry.level.lower() == level.lower()
-        return entry.level.lower() in [l.lower() for l in level]
+        return all(results)
 
-    @staticmethod
-    def by_keyword(entry: LogEntry, **kwargs) -> bool:
-        """Filter log entries by message using a keyword."""
-        if kwargs.get('keyword'):
-            keyword = kwargs.get('keyword')
-            return keyword in entry.message.lower()
-        else:
-            raise ValueError(f'Must pass keyword argument "keyword=" to filter.')
-
-    @staticmethod
-    def by_time_range(entry: LogEntry, **kwargs) -> bool:
-        """Filter log entries by time range."""
-        anchor_time = kwargs.get('anchor_time')
-        time_window = kwargs.get('time_window', 0)
-        if not (anchor_time and time_window):
-            raise ValueError(f'Must pass both keyword arguments "achor_time=" and "time_window=" to filter.')
-        if entry.timestamp is None:
+    def _by_time(self, anchor_time: datetime, time_window: int) -> bool:
+        if self.timestamp is None:
             return False
-        time_diff = abs((entry.timestamp - anchor_time).total_seconds())
+        time_diff = abs((self.timestamp - anchor_time).total_seconds())
         return time_diff <= time_window
+
+    def _by_level(self, level: str | List[str]) -> bool:
+        if isinstance(level, str):
+            return self.level.lower() == level
+        elif isinstance(level, List[str]):
+            return self.level.lower in [l.lower() for l in level]
+        else:
+            raise ValueError(f"'{level}' is of wrong type: {type(level)}; should be str or List[str]")
+
+    def _by_keyword(self, keyword: str | List[str]) -> bool:
+        if isinstance(keyword, str):
+            return keyword.lower() in self.message.lower()
+        elif isinstance(keyword, List[str]):
+            return any((k.lower() in self.message.lower() for k in keyword))
+        else:
+            raise ValueError(f"'{keyword}' is of wrong type: {type(keyword)}; should be str or List[str]")
+
 
 
 class LogType(StrEnum):
@@ -66,27 +74,25 @@ class LogType(StrEnum):
 class BaseLogReader(ABC):
     """Abstract base class for log readers."""
 
-    def __init__(self, file_path: Path, log_type: LogType, filter_names: list[str]):
+    def __init__(self, file_path: Path, log_type: LogType):
         self.file_path: Path = file_path
         self.log_type: LogType = log_type
-        self.filter_names: list[str] = filter_names
 
     @abstractmethod
-    def read_logs(self, log_filter: Optional[LogFilter] = None):
+    def read_logs(self, filter_params: dict[str, Any]):
         """Read logs from the specified file path."""
         raise NotImplementedError("Subclasses must implement this method.")
 
 
 class LOGFMTLogReader(BaseLogReader):
 
-    def __init__(self, file_path: Path, filter_names: list[str]):
+    def __init__(self, file_path: Path):
         super().__init__(file_path, LogType.LOGFMT)
         self.pattern = re.compile(r'(\w+)=(?:"([^"]*)"|(.*?))(?=\s+\w+=|$)')
 
-    def read_logs(self, log_filters: Optional[List[LogFilter]] = None) -> Generator[LogEntry, None, None]:
+    def read_logs(self, filter_params: dict[str, Any]) -> Generator[LogEntry, None, None]:
         """Read logs from a LOGFMT file."""
-        lines = read_lines_reverse(self.file_path, chunk_size=8192)
-        for line in lines:
+        for line in read_lines_reverse(self.file_path, chunk_size=8192):
             match = self.pattern.search(line)
             if match:
                 match = dict(match.groups())
@@ -96,9 +102,9 @@ class LOGFMTLogReader(BaseLogReader):
                 log_entry = LogEntry(
                     timestamp=entry_ts,
                     time_zone=entry_ts.tzinfo.tzname if entry_ts else None,
-                    level=match.get('level', ''),
-                    message=match.get('msg', ''),
+                    level=level,
+                    message=msg,
                     metadata={k: v for k, v in match.items() if k not in ['ts', 'level', 'msg']}
                 )
-                if not log_filters or all(log_filter(log_entry) for log_filter in log_filters):
+                if log_entry.filter(filter_params):
                     yield log_entry
