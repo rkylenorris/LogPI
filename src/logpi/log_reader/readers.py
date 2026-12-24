@@ -47,9 +47,9 @@ class LogEntry:
 
     def _by_level(self, level: str | List[str]) -> bool:
         if isinstance(level, str):
-            return self.level.lower() == level
+            return self.level.lower() == level or level in self.message.lower()
         elif isinstance(level, List) and all([isinstance(lvl, str) for lvl in level if lvl.strip()]):
-            return self.level.lower in [l.lower() for l in level]
+            return self.level.lower in [l.lower() for l in level] or any([l.lower() in self.message.lower() for l in level])
         else:
             raise ValueError(f"'{level}' is of wrong type: {type(level)}; should be str or List[str]")
 
@@ -110,3 +110,12 @@ class LOGFMTLogReader(BaseLogReader):
                 )
                 if log_entry.filter(**filter_params):
                     yield log_entry
+
+
+class SysLogReader(BaseLogReader):
+    
+    def __init__(self, file_path: Path):
+        super().__init__(file_path, LogType.SYSLOG)
+        self.timestamp_pattern = re.compile(r'(^[A-Z][a-z]{2}\s\d{2}\s\d{2}:\d{2}:\d{2})')
+        self.host_pattern = re.compile(r'(\w*-\d*)')
+        self.process_pattern = re.compile(r'([\w.-]+(?:\[\d+\])?:\s)')
