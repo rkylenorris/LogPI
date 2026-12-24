@@ -13,7 +13,7 @@ from .reverse_file_reader import read_lines_reverse
 @dataclass
 class LogEntry:
     timestamp: datetime
-    time_zone: Optional[tzinfo] = None
+    time_zone: Optional[tzinfo]
     level: str
     message: str
     metadata: dict
@@ -48,7 +48,7 @@ class LogEntry:
     def _by_level(self, level: str | List[str]) -> bool:
         if isinstance(level, str):
             return self.level.lower() == level
-        elif isinstance(level, List[str]):
+        elif isinstance(level, List) and all([isinstance(lvl, str) for lvl in level if lvl.strip()]):
             return self.level.lower in [l.lower() for l in level]
         else:
             raise ValueError(f"'{level}' is of wrong type: {type(level)}; should be str or List[str]")
@@ -56,7 +56,7 @@ class LogEntry:
     def _by_keyword(self, keyword: str | List[str]) -> bool:
         if isinstance(keyword, str):
             return keyword.lower() in self.message.lower()
-        elif isinstance(keyword, List[str]):
+        elif isinstance(keyword, List) and all([isinstance(kwrd, str) for kwrd in keyword if kwrd.strip()]):
             return any((k.lower() in self.message.lower() for k in keyword))
         else:
             raise ValueError(f"'{keyword}' is of wrong type: {type(keyword)}; should be str or List[str]")
@@ -95,16 +95,18 @@ class LOGFMTLogReader(BaseLogReader):
         for line in read_lines_reverse(self.file_path, chunk_size=8192):
             match = self.pattern.search(line)
             if match:
-                match = dict(match.groups())
+                match = match.groupdict()
                 entry_ts = datetime.fromisoformat(match.get('ts', '')) if match.get('ts') else None
                 level = match.get('level', '')
                 msg = match.get('msg', '')
+                if not entry_ts:
+                    raise ValueError(f'Entry missing timestamp: {match}')
                 log_entry = LogEntry(
                     timestamp=entry_ts,
-                    time_zone=entry_ts.tzinfo.tzname if entry_ts else None,
+                    time_zone=entry_ts.tzinfo if entry_ts else None,
                     level=level,
                     message=msg,
                     metadata={k: v for k, v in match.items() if k not in ['ts', 'level', 'msg']}
                 )
-                if log_entry.filter(filter_params):
+                if log_entry.filter(**filter_params):
                     yield log_entry
